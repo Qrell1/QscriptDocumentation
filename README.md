@@ -1,5 +1,7 @@
 # QscriptDocumentation
+<blockquote style="border-left: 4px solid #2ea043; padding-left: 12px;">
 Это Документация для языка Qscript она сильно связана с стандартной библиотекой qsrt
+</blockquote>
 
 # Qscript
 
