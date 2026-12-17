@@ -828,7 +828,176 @@ Console.getch()
 
 ---
 
+## Классы
 
+### Vector
+Класс `Vector` является типом данных способных динамически хранить множество элементов разбивая их по секторам.
+Вот все методы содержащиеся в классе `Vector`.
+#### Объявление
+```c
+Vector @int32 vec? // Объявляем и указываем тип int32
+vec.init() // Сразу инициализируем
+```
+#### init
+Добавляет в Vector значение. Так же возвращает индекс добавленного элемента необходимого для удаления элемента.
+```c
+int32 index1 = vec.add(10)
+int32 index2 = vec.add(43)
+```
+
+#### remove
+Удаляет элемент по его индексу.
+```c
+let index = vec.add(43)
+vec.remove(index)
+```
+
+#### clear
+Полностью очищает Vector.
+```c
+vec.clear()
+```
+
+#### get
+Возвращет указатель на значение элемента по его индексу.
+```c
+let index = vec.add(43)
+int32* valueptr = vec.get(index)
+```
+
+#### setIter
+Устанавливает корретку в начало данных Vector.
+```c
+vec.setIter()
+```
+
+#### next
+Переходит к следующиму элементу Vector.
+```c
+vec.setIter()
+loop {
+    int32* next = vec.next()
+    if next == 0 break
+    if next.id == 0 continue
+    // Работа с элементом
+}
+```
+
+#### for_each
+Метод является удобным способом итерации по Vector. При этом в for_each нужно передать адресс на функцию обработчик (она должна принимать первым аргументом указатель на элемент).
+```c
+vec.for_each(lambda -> (int32* element) => {
+    int32 value = element[0]
+    element& = value * value
+}) // Вместо обычной функции можно передать лямда-функцию
+```
+
+#### any
+Метод any нужен для нахождения первого элемента у которого совпали условия. 
+При это так же передаётся функция, которая должна возвращать true если условие совпало, если нет то возвращать false.
+Метод any возвращает результатом работы указатель на первый совпавший элемент.
+```c
+int32* element = vec.any(lambda -> (int32* element) => {
+    int32 value = element[0]
+    if value == 101 return true
+    return false
+})
+```
+
+### List
+Класс `List` - динамический односвязный массив данных.
+#### Объявление
+```c
+List @int32 list? // Объявляем и указываем тип int32
+list.init() // Сразу инициализируем
+```
+#### add
+Добавляет элемент.
+```c
+// достум тут список ещё пуст
+list.add(32) // index : 0
+list.add(12) // index : 1
+list.add(78) // index : 2
+```
+#### remove
+Удаляет элемент по указаному индексу.
+```c
+list.remove(0)
+```
+
+#### clear
+Очищает список.
+```c
+list.add(12)
+list.add(78)
+list.clear() // clear
+```
+
+#### deleteItem
+Удаляет элемент по его узлу.
+
+#### get
+Возвращает копию элемента по указаному индексу.
+```c
+list.add(12)
+int32 value = list.get(0)
+```
+
+#### getp
+Возвращает указатель на элемент списка по указаному индексу.
+```c
+list.add(76)
+int32* valueptr = list.getp(0)
+```
+
+#### getNode
+Возвращет указатель на узел элемента в списке по указаному индексу.
+```c
+list.add(346)
+ListNode* @int32 nodeptr = list.getNode(0)
+```
+
+---
+
+## Примеры
+- Hello, World!
+```c
+include "qsrt\qsr.qh"
+qsr.init(POOL_1mb)
+
+print ("Hello, World!")
+read_lineq() // чтобы программа не закрылась
+```
+
+- Simple Class
+```c
+include "qsrt\qsr.qh"
+qsr.init(POOL_1mb)
+
+class User 
+{
+    string* name
+    int32 age
+
+    void Create (string* name, int32 age)
+    {
+        this.name = name
+        print ("\nWelcom, ") print (name) print (" - ") print (age)
+    }
+}
+
+
+string* name = read_lineq()
+string* age = read_lineq()
+
+let user = new @User() // функция qsrt
+user.Create(name, ConvertStringToInt(age))
+
+mfree(name)
+mfree(age)
+
+read_lineq()
+```
 
 ---
 
